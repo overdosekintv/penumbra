@@ -1199,6 +1199,78 @@ static const KRWTargetProfile kProfiles[] = {
         .vaRangeEnd1 = 0xfffffe8000000000ULL,
     },
     {
+        // iPhone 17 (iPhone18,3) / 24B156. Derived from the signed lara 68/68
+        // offset record; not yet run on hardware. H16 generic carrier, subtype
+        // 10, single-map zero. RemoteCall offsets carry allproc/kernproc and
+        // the pid_hash descriptor so userland lookup works without fallback.
+        .identifier = "iphone18,3-24B156",
+        .machine = "iPhone18,3",
+        .build = "24B156",
+        .capabilities = KRWCapabilityBootKCRead | KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO | KRWCapabilityExactRelayRestore |
+            KRWCapabilityArbitraryMappedRead | KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO | KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving | KRWCapabilityNoTargetZero |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffff00700c000ULL,
+        .imageSize = 0x4a88000ULL,
+        .traceRingBase = 0xfffffff00ba4ddf0ULL,
+        .traceRingCounter = 0xfffffff00ba65df0ULL,
+        .scratchBase = 0xfffffff00ba91000ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffff00ac08000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        .hostVMInfo64ControlBase = 0xfffffff00b7e0128ULL,
+        .hostVMInfo64DataBase = 0xfffffff00b8e1030ULL,
+        .hostVMInfo64Size = 0x1a0,
+        .bulkReadControlBase = 0xfffffff00b7e0218ULL,
+        .bulkReadDataBase = 0xfffffff00b8e12ccULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffff00b7e0150ULL,
+        .bulkReadAckDataBase = 0xfffffff00b8e11d0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        .readPostObjectLinkOffset = 0x0,
+        .readSinkLowPlane = 237,
+        .readSinkHighPlane = 238,
+        .hwxCPUSubtype = 10,
+        .readTemplate = "read_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        .writeLowPlane = 91,
+        .writeHighPlane = 92,
+        .exactBindVectorOffset = 0x160,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        .zeroTemplate = "zero_template",
+        .zeroTemplateSize = 65536,
+        .zeroTemplateSHA256 =
+            "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+        .zeroMapCount = 1,
+        // va_layout (signed offsets DB): 42-bit VA, tag 8 bits @56, preserve_tag=1
+        .vaBits = 42,
+        .vaTagBits = 8,
+        .vaTagShift = 56,
+        .vaPreserveTag = 1,
+        .vaTopByteTag = 1,
+        .vaMask = 0x3ffffffffffULL,
+        .vaSignBit = 0x20000000000ULL,
+        .vaSignExtendMask = 0xfffffc0000000000ULL,
+        .vaTagMask = 0xff00000000000000ULL,
+        .vaRangeStart0 = 0xffffff8000000000ULL,
+        .vaRangeEnd0 = 0xffffffff00000000ULL,
+        .vaRangeStart1 = 0xfffffe0000000000ULL,
+        .vaRangeEnd1 = 0xfffffe8000000000ULL,
+    },
+    {
         // iPhone Duo (iPhone19,4) on the factory-preinstalled 27.1 build
         // 24A94232. The day-one 24A94425 update shares the same XNU kernel
         // version string (27.1.0 ... xnu-13432.2.10~176) and the same
