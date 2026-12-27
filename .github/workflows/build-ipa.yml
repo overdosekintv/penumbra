@@ -7,18 +7,14 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select Xcode 26.3
+      - name: Show toolchain
         run: |
-          for v in 26.3 26.2 26.1 26.0; do
-            for p in /Applications/Xcode_${v}.app /Applications/Xcode_${v}.0.app; do
-              if [ -d "$p" ]; then sudo xcode-select -s "$p"; break 2; fi
-            done
-          done
+          sw_vers
           xcode-select -p
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
