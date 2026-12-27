@@ -11,7 +11,8 @@ read/write) with Cyanide's userland tweak injection.
 
 The layout and entry points are Cyandie's: the same five tabs (Home, Packages,
 Sources, Log, Settings) and the same tool set. Penumbra changes the name, the
-app icon (light and dark), and the user-visible wording.
+app icon (light and dark), and the user-visible wording. The interface ships
+in English, 简体中文 and Русский: Settings → Language, or follow the system.
 
 - **Manual activation**: open the Home tab and tap **Run Exploit**. It matches
   the exact device/build profile, resolves KASLR, brings up the ANE kernel
@@ -58,7 +59,17 @@ the app cannot find its own `proc` and the sandbox escape that Daemon Manager,
 File Browser and the other `/private/var` tools depend on does not run
 (`proc_self unresolved` in the log). The iPhone16,2 / `24B156` profile here
 adds `allproc`, `pid_hash_descriptor` and `kernproc` from the signed offsets
-DB (`remotecall.evidence.proc_lookup` in the profile); not yet run on a device.
+DB (`remotecall.evidence.proc_lookup` in the profile). On an iPhone 15 Pro Max
+the `pid_hash` lookup resolves and the chain reaches the extension set.
+
+That device also showed the sealed ANE read route to be slow on `24B156`: the
+read carrier is refused while zero-carrier programs are still unloading, so a
+qword costs three refusals (about 6.4 s) and a `kwrite64`, which is a 32-byte
+read-modify-write, takes minutes. The sandbox escape now keeps the
+acknowledged bulk session open through its stores, and the bridge moves kernel
+reads and writes to that session for the rest of the process once two sealed
+reads have taken that long. Builds with fast sealed reads keep the sealed
+route.
 
 ## Build
 

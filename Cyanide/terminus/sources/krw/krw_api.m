@@ -496,6 +496,16 @@ int krw_kread_bulk_session_end(void) {
     }
 }
 
+BOOL krw_kread_bulk_session_active(void) {
+    NSRecursiveLock *lock = GlobalLock();
+    [lock lock];
+    @try {
+        return (gContext != nil && gContext.isBulkReadSessionActive) ? YES : NO;
+    } @finally {
+        [lock unlock];
+    }
+}
+
 // Atomic unsigned-max store through the sealed carrier.  Safe on live fields
 // whose new value is numerically greater than the current one, because the
 // carrier never transiently clears the target.
