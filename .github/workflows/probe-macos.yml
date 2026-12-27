@@ -1,0 +1,14 @@
+name: probe-macos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  arm:
+    runs-on: macos-26
+    steps:
+      - run: sw_vers; xcodebuild -version
+  latest:
+    runs-on: macos-latest
+    steps:
+      - run: sw_vers; xcodebuild -version
