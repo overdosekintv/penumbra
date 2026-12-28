@@ -48,6 +48,7 @@ validated on-device for it:
 | iPhone 16e (`iPhone17,5`) | `24A446` | 27.0.1 |
 | iPhone 17 Pro (`iPhone18,1`) | `24A446` | 27.0.1 |
 | iPhone 17 Pro Max (`iPhone18,2`) | `24B156` | 27.2.1 |
+| iPhone 17 (`iPhone18,3`) | `24B156` | 27.2.1 (derived) |
 | iPhone 18 Pro (`iPhone19,2`) | `24A446` | 27.0.1 |
 | iPhone Duo (`iPhone19,4`) | `24A94425` / `24A94232` / `24B91034` | 27.1 / 27.1 / 27.2.1 |
 
